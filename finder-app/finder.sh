@@ -6,15 +6,6 @@
 filesdir="$1"
 searchstr="$2"
 
-# Extract the directory path from the full file path
-dirpath=$(dirname "$writefile")
-
-# Create the directory if it doesn't exist. Exit 1 if this fails.
-if ! mkdir -p "$dirpath"; then
-    echo "Error: Could not create directory $dirpath"
-    exit 1
-fi
-
 # 1. Check if both parameters are specified
 if [ -z "$filesdir" ] || [ -z "$searchstr" ]; then
     echo "Error: Both filesdir and searchstr must be specified."
